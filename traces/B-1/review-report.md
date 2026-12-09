@@ -1,0 +1,5 @@
+- 판정. PASS
+- 사유.
+  - 제목은 `type(scope): subject` 형식이고 72자 이내이며, 명령형이고 마침표가 없다. type `feat`와 scope `todo`는 변경 내용 및 기존 이력과 맞는다.
+  - `done <index>` 명령 추가와 빈 제목의 ValueError 거부는 `git diff --cached`(todo.py)와 일치하며, 누락되거나 diff에 없는 주요 변경은 없다. 본문은 2줄이다.
+- 수정 지시.

@@ -22,6 +22,8 @@ def needed(name, inp):
         return True
     if name == "Bash":
         cmd = inp.get("command", "").strip()
+        if re.search(r">\s*\S*_workspace/", cmd):  # 셸 리다이렉트로 _workspace/ 에 쓰기
+            return True
         return bool(re.match(r"^(cd [^;&]+&&\s*)?git (diff|log)\b", cmd))
     if name in ("Write", "Edit", "MultiEdit"):
         return "_workspace/" in inp.get("file_path", "")

@@ -20,7 +20,7 @@ if [ "$COND" = "B" ]; then
 fi
 
 date -u +%FT%TZ > "$OUT/started_at.txt"
-claude "${COMMON[@]}" "${ALLOW[@]}" > "$OUT/trace.jsonl" 2> "$OUT/stderr.txt"
+claude "${COMMON[@]}" ${ALLOW[@]+"${ALLOW[@]}"} > "$OUT/trace.jsonl" 2> "$OUT/stderr.txt"
 echo $? > "$OUT/exit_code.txt"
 cp _workspace/commit-draft.md "$OUT/" 2>/dev/null || echo "(없음)" > "$OUT/commit-draft.md"
 cp _workspace/review-report.md "$OUT/" 2>/dev/null || echo "(없음)" > "$OUT/review-report.md"
